@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WAIC 2026 观展指南</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#1b2233; --muted:#6b7488;
+    --line:#e7eaf2; --brand:#4f46e5; --brand2:#06b6d4; --soft:#eef1ff;
+    --shadow:0 6px 22px rgba(31,41,86,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,Roboto,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px 60px}
+
+  /* Header */
+  header{background:linear-gradient(120deg,#4f46e5 0%,#6d3df5 45%,#06b6d4 100%);
+    color:#fff;padding:30px 0 64px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 85% -10%,rgba(255,255,255,.18),transparent 45%),
+               radial-gradient(circle at 10% 120%,rgba(255,255,255,.10),transparent 40%)}
+  .h-inner{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px}
+  .brand-tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:1px;
+    background:rgba(255,255,255,.18);padding:5px 12px;border-radius:999px;backdrop-filter:blur(4px)}
+  h1{font-size:34px;margin:14px 0 6px;font-weight:800;letter-spacing:.5px}
+  .sub{font-size:15px;opacity:.92}
+  .stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px}
+  .stat{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);
+    border-radius:14px;padding:12px 18px;min-width:120px;backdrop-filter:blur(4px)}
+  .stat b{display:block;font-size:26px;font-weight:800;line-height:1.1}
+  .stat span{font-size:12.5px;opacity:.9}
+
+  /* Tabs */
+  .tabs{display:flex;gap:8px;margin:-34px 0 22px;position:relative;z-index:2;flex-wrap:wrap}
+  .tab{flex:1;min-width:140px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:14px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;
+    box-shadow:var(--shadow);transition:.18s;font-weight:600;color:var(--muted)}
+  .tab .ic{font-size:20px}
+  .tab .ct{font-size:12px;color:var(--muted);font-weight:500}
+  .tab.active{border-color:var(--brand);color:var(--brand);box-shadow:0 8px 26px rgba(79,70,229,.18)}
+  .tab.active .ct{color:var(--brand)}
+
+  .panel{display:none;animation:fade .25s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .toolbar{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:16px;box-shadow:var(--shadow);margin-bottom:18px}
+  .search{position:relative;margin-bottom:12px}
+  .search input{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px 14px 13px 42px;
+    font-size:15px;background:#fbfcff;outline:none;transition:.15s}
+  .search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(79,70,229,.12)}
+  .search .si{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .filters select{border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13.5px;
+    background:#fff;color:var(--ink);outline:none;cursor:pointer;min-width:130px}
+  .filters select:focus{border-color:var(--brand)}
+  .chk{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--muted);
+    background:var(--soft);padding:8px 12px;border-radius:10px;cursor:pointer;user-select:none}
+  .chk input{accent-color:var(--brand);width:15px;height:15px}
+  .count{font-size:13px;color:var(--muted);margin:2px 2px 14px}
+
+  /* Cards */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+    margin-bottom:12px;box-shadow:0 2px 10px rgba(31,41,86,.05);transition:.15s}
+  .card:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
+  .card .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .card .title{font-size:16.5px;font-weight:700;line-height:1.35}
+  .card .titleEn{font-size:12px;color:var(--muted);margin-top:3px;font-weight:400}
+  .star{flex:none;cursor:pointer;font-size:22px;line-height:1;color:#d2d7e6;user-select:none;transition:.12s}
+  .star.on{color:#f6b73c}
+  .meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+  .badge{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--soft);color:#444c63;
+    border:1px solid var(--line);display:inline-flex;align-items:center;gap:5px}
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--brand)}
+  .ext{margin-top:12px;border-top:1px dashed var(--line);padding-top:11px;font-size:13.5px;color:#2c3450}
+  .ext .row{display:flex;gap:8px;margin-bottom:6px}
+  .ext .k{color:var(--muted);min-width:64px;flex:none}
+  .ext .v{color:#2c3450}
+  .more{cursor:pointer;color:var(--brand);font-size:13px;margin-top:8px;font-weight:600;display:inline-block}
+  .empty{text-align:center;color:var(--muted);padding:50px 0;font-size:14px}
+
+  /* Overview */
+  .ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .ov-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;
+    box-shadow:var(--shadow)}
+  .ov-box h3{font-size:15px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .bar{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:13px}
+  .bar .lab{min-width:120px;color:#39426b;text-align:right}
+  .bar .track{height:22px;border-radius:6px;background:linear-gradient(90deg,var(--brand),var(--brand2));
+    min-width:3px;transition:width .5s ease}
+  .bar .num{color:var(--muted);min-width:34px}
+
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px;line-height:1.7}
+  @media(max-width:720px){
+    .ov-grid{grid-template-columns:1fr}
+    h1{font-size:27px}
+    .stat{flex:1;min-width:calc(50% - 7px)}
+    .bar .lab{min-width:84px;font-size:12px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="h-inner">
+    <span class="brand-tag">● WORLD AI CONFERENCE 2026</span>
+    <h1>WAIC 2026 观展指南</h1>
+    <div class="sub">世界人工智能大会 · 7月17日–20日 · 上海</div>
+    <div class="stats" id="statBar"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="tabs">
+    <div class="tab active" data-tab="forum"><span class="ic">📅</span><div>论坛查询<br><span class="ct" id="ctForum">—</span></div></div>
+    <div class="tab" data-tab="exhib"><span class="ic">🏢</span><div>展商查询<br><span class="ct" id="ctExhib">—</span></div></div>
+    <div class="tab" data-tab="overview"><span class="ic">📊</span><div>数据概览<br><span class="ct">赛道 · 行业</span></div></div>
+  </div>
+
+  <!-- FORUM -->
+  <section class="panel active" id="panel-forum">
+    <div class="toolbar">
+      <div class="search"><span class="si">🔍</span>
+        <input id="fSearch" placeholder="搜索论坛名称 / 地点 / 关键词…"></div>
+      <div class="filters">
+        <select id="fDate"><option value="">全部日期</option></select>
+        <select id="fVenue"><option value="">全部分馆</option></select>
+        <select id="fTrack"><option value="">全部赛道</option></select>
+        <label class="chk"><input type="checkbox" id="fFav"> ⭐ 仅看收藏</label>
+      </div>
+    </div>
+    <div class="count" id="fCount"></div>
+    <div id="fList"></div>
+    <div style="text-align:center"><button class="more" id="fMore" style="display:none">加载更多 ↓</button></div>
+  </section>
+
+  <!-- EXHIBITOR -->
+  <section class="panel" id="panel-exhib">
+    <div class="toolbar">
+      <div class="search"><span class="si">🔍</span>
+        <input id="eSearch" placeholder="搜索公司 / 业务 / 赛道 / 投资方 / 融资…"></div>
+      <div class="filters">
+        <select id="eHall"><option value="">全部分馆</option></select>
+        <select id="eIndustry"><option value="">全部行业</option></select>
+        <label class="chk"><input type="checkbox" id="eFav"> ⭐ 仅看收藏</label>
+      </div>
+    </div>
+    <div class="count" id="eCount"></div>
+    <div id="eList"></div>
+    <div style="text-align:center"><button class="more" id="eMore" style="display:none">加载更多 ↓</button></div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section class="panel" id="panel-overview">
+    <div class="ov-grid">
+      <div class="ov-box"><h3>📅 论坛 · 赛道分布</h3><div id="ovTrack"></div></div>
+      <div class="ov-box"><h3>🏢 展商 · 行业分布</h3><div id="ovInd"></div></div>
+      <div class="ov-box"><h3>🗓️ 每日论坛场次</h3><div id="ovDate"></div></div>
+      <div class="ov-box"><h3>📍 分馆展商数量</h3><div id="ovHall"></div></div>
+    </div>
+  </section>
+
+  <footer>
+    数据来源：WAIC 2026 大会日程表 & 参展商信息扫描（公开整理，仅供参考）<br>
+    收藏内容保存在本机浏览器，不会上传。
+  </footer>
+</div>
+
+<script>
+const DATA = __DATA__;
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const el = (t,c,h) => { const e=document.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e; };
+const esc = s => (s==null?"":String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PALETTE = ['#4f46e5','#06b6d4','#ec4899','#f59e0b','#10b981','#8b5cf6','#ef4444','#3b82f6','#14b8a6','#f97316','#a855f7','#0ea5e9'];
+function colorFor(name){ let h=0; for(const c of name) h=(h*31+c.charCodeAt(0))>>>0; return PALETTE[h%PALETTE.length]; }
+function fillSelect(sel, arr){ arr.forEach(v=>{ const o=el('option'); o.value=v; o.textContent=v; sel.appendChild(o); }); }
+
+const DATE_LABEL = {'07-17':'7月17日','07-18':'7月18日','07-19':'7月19日','07-20':'7月20日'};
+function dateLabel(d){ return DATE_LABEL[d]||d; }
+
+/* ---------- favorites (localStorage) ---------- */
+const FK_F='waic_fav_forum', FK_E='waic_fav_exhib';
+function getFav(k){ try{return JSON.parse(localStorage.getItem(k))||[];}catch(e){return[];} }
+function setFav(k,a){ localStorage.setItem(k, JSON.stringify(a)); }
+function isFav(k,id){ return getFav(k).includes(id); }
+function toggleFav(k,id){ let a=getFav(k); if(a.includes(id)) a=a.filter(x=>x!==id); else a.push(id); setFav(k,a); updateFavCount(); }
+
+/* ---------- header stats ---------- */
+function renderStats(){
+  const s=DATA.stats;
+  const items=[['论坛总数',s.forumTotal],['参展商',s.exhibitorTotal],
+    ['论坛赛道',Object.keys(s.byTrack).length],['行业大类',Object.keys(s.byIndustry).length]];
+  $('#statBar').innerHTML = items.map(([t,v])=>`<div class="stat"><b>${v}</b><span>${t}</span></div>`).join('');
+  $('#ctForum').textContent = s.forumTotal+' 场';
+  $('#ctExhib').textContent = s.exhibitorTotal+' 家';
+  updateFavCount();
+}
+function updateFavCount(){
+  const nf=getFav(FK_F).length, ne=getFav(FK_E).length;
+  document.querySelectorAll('[data-tab]').forEach(t=>{
+    if(t.dataset.tab==='forum') t.querySelector('.ct').textContent = `${DATA.stats.forumTotal} 场 · 收藏 ${nf}`;
+    if(t.dataset.tab==='exhib') t.querySelector('.ct').textContent = `${DATA.stats.exhibitorTotal} 家 · 收藏 ${ne}`;
+  });
+}
+
+/* ---------- forums ---------- */
+let fFiltered=[], fShown=0;
+const F_PAGE=60;
+function renderForums(){
+  const q=$('#fSearch').value.trim().toLowerCase();
+  const dv=$('#fDate').value, v=$('#fVenue').value, tr=$('#fTrack').value;
+  const onlyFav=$('#fFav').checked;
+  fFiltered = DATA.forums.filter(f=>{
+    if(dv && f.date!==dv) return false;
+    if(v && f.venue!==v) return false;
+    if(tr && f.track!==tr) return false;
+    if(onlyFav && !isFav(FK_F, f.seq)) return false;
+    if(q){
+      const hay=(f.name+' '+f.nameEn+' '+f.place+' '+f.placeEn+' '+f.track+' '+f.venue).toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  fShown=0;
+  $('#fList').innerHTML='';
+  $('#fCount').textContent = `共 ${fFiltered.length} 场论坛`;
+  drawFMore('fMore','fList',fFiltered,fShown,renderForumCard);
+}
+function drawFMore(btnId,listId,arr,shown,cardFn){
+  const btn=$('#'+btnId); const list=$('#'+listId);
+  const slice=arr.slice(shown, shown+F_PAGE);
+  slice.forEach(it=>list.appendChild(cardFn(it)));
+  fShown = shown + slice.length;
+  btn.style.display = fShown<arr.length ? 'inline-block':'none';
+  btn.textContent = `加载更多 ↓（${arr.length-fShown}）`;
+}
+function renderForumCard(f){
+  const c=el('div','card');
+  const fav=isFav(FK_F,f.seq);
+  c.innerHTML=`
+    <div class="top">
+      <div>
+        <div class="title">${esc(f.name)}</div>
+        ${f.nameEn?`<div class="titleEn">${esc(f.nameEn)}</div>`:''}
+      </div>
+      <div class="star ${fav?'on':''}" data-id="${f.seq}" title="收藏到我的日程">${fav?'★':'☆'}</div>
+    </div>
+    <div class="meta">
+      <span class="badge"><span class="dot" style="background:${colorFor(f.track)}"></span>${esc(f.track)}</span>
+      <span class="badge">🗓️ ${dateLabel(f.date)}</span>
+      <span class="badge">⏰ ${esc(f.time.replace(f.dateRaw,'').replace(/^[\s·]+/,''))}</span>
+      <span class="badge">📍 ${esc(f.venue)}</span>
+      <span class="badge">🏛️ ${esc(f.place)}</span>
+    </div>`;
+  c.querySelector('.star').onclick=function(){ toggleFav(FK_F,f.seq); this.classList.toggle('on'); this.textContent=this.classList.contains('on')?'★':'☆'; };
+  return c;
+}
+
+/* ---------- exhibitors ---------- */
+let eFiltered=[], eShown=0;
+const E_PAGE=60;
+function renderExhibitors(){
+  const q=$('#eSearch').value.trim().toLowerCase();
+  const h=$('#eHall').value, ind=$('#eIndustry').value;
+  const onlyFav=$('#eFav').checked;
+  eFiltered = DATA.exhibitors.filter(x=>{
+    if(h && x.hall!==h) return false;
+    if(ind && x.industry!==ind) return false;
+    if(onlyFav && !isFav(FK_E, x.seq)) return false;
+    if(q){
+      const hay=(x.company+' '+x.companyEn+' '+x.industry+' '+x.subfield+' '+x.business+' '+x.investor+' '+x.funding+' '+x.regloc).toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  eShown=0;
+  $('#eCount').textContent = `共 ${eFiltered.length} 家展商`;
+  $('#eList').innerHTML='';
+  drawEMore();
+}
+function drawEMore(){
+  const btn=$('#eMore'); const list=$('#eList');
+  const slice=eFiltered.slice(eShown, eShown+E_PAGE);
+  slice.forEach(it=>list.appendChild(renderExhibCard(it)));
+  eShown = eShown + slice.length;
+  btn.style.display = eShown<eFiltered.length ? 'inline-block':'none';
+  btn.textContent = `加载更多 ↓（${eFiltered.length-eShown}）`;
+}
+function renderExhibCard(x){
+  const c=el('div','card');
+  const fav=isFav(FK_E,x.seq);
+  const biz = x.business || '';
+  const bizShort = biz.length>70 ? biz.slice(0,70)+'…' : biz;
+  c.innerHTML=`
+    <div class="top">
+      <div>
+        <div class="title">${esc(x.company)} ${x.companyEn?`<span class="titleEn">${esc(x.companyEn)}</span>`:''}</div>
+      </div>
+      <div class="star ${fav?'on':''}" data-id="${x.seq}" title="收藏展商">${fav?'★':'☆'}</div>
+    </div>
+    <div class="meta">
+      <span class="badge"><span class="dot" style="background:${colorFor(x.industry)}"></span>${esc(x.industry)}</span>
+      <span class="badge">🏷️ ${esc(x.subfield||'—')}</span>
+      <span class="badge">📍 ${esc(x.hall)}</span>
+      <span class="badge">🔖 ${esc(x.booth||'—')}</span>
+      ${x.regloc?`<span class="badge">📌 ${esc(x.regloc)}</span>`:''}
+    </div>
+    <div class="ext">
+      <div class="row"><span class="k">主营业务</span><span class="v">${esc(bizShort)}</span></div>
+      ${biz.length>70?`<span class="more" data-full="${esc(biz)}">展开全部 ▾</span>`:''}
+    </div>`;
+  c.querySelector('.star').onclick=function(){ toggleFav(FK_E,x.seq); this.classList.toggle('on'); this.textContent=this.classList.contains('on')?'★':'☆'; };
+  const m=c.querySelector('.more');
+  if(m) m.onclick=function(){ const full=this.dataset.full; this.previousElementSibling.querySelector('.v').textContent=full; this.remove(); };
+  return c;
+}
+
+/* ---------- overview ---------- */
+function barChart(boxId, obj, labelKey){
+  const box=$('#'+boxId);
+  const entries=Object.entries(obj);
+  const max=Math.max(...entries.map(e=>e[1]),1);
+  box.innerHTML = entries.map(([k,v])=>`
+    <div class="bar">
+      <span class="lab">${esc(k)}</span>
+      <span class="track" style="width:${Math.max(3,v/max*100)}%"></span>
+      <span class="num">${v}</span>
+    </div>`).join('');
+}
+function renderOverview(){
+  barChart('ovTrack', DATA.stats.byTrack);
+  barChart('ovInd', DATA.stats.byIndustry);
+  const dates=Object.keys(DATA.stats.byDate).sort();
+  const dd={}; dates.forEach(d=>dd[dateLabel(d)]=DATA.stats.byDate[d]);
+  barChart('ovDate', dd);
+  barChart('ovHall', DATA.stats.byExhibitorHall);
+}
+
+/* ---------- init ---------- */
+function init(){
+  renderStats();
+  fillSelect($('#fDate'), Object.keys(DATA.stats.byDate).sort());
+  fillSelect($('#fVenue'), Object.keys(DATA.stats.byForumVenue));
+  fillSelect($('#fTrack'), Object.keys(DATA.stats.byTrack));
+  fillSelect($('#eHall'), Object.keys(DATA.stats.byExhibitorHall));
+  fillSelect($('#eIndustry'), Object.keys(DATA.stats.byIndustry));
+
+  // events
+  $('#fSearch').addEventListener('input', renderForums);
+  $('#fDate').addEventListener('change', renderForums);
+  $('#fVenue').addEventListener('change', renderForums);
+  $('#fTrack').addEventListener('change', renderForums);
+  $('#fFav').addEventListener('change', renderForums);
+  $('#fMore').addEventListener('click', ()=>drawFMore('fMore','fList',fFiltered,fShown,renderForumCard));
+
+  $('#eSearch').addEventListener('input', renderExhibitors);
+  $('#eHall').addEventListener('change', renderExhibitors);
+  $('#eIndustry').addEventListener('change', renderExhibitors);
+  $('#eFav').addEventListener('change', renderExhibitors);
+  $('#eMore').addEventListener('click', drawEMore);
+
+  document.querySelectorAll('.tab').forEach(t=>{
+    t.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+      $('#panel-'+t.dataset.tab).classList.add('active');
+      if(t.dataset.tab==='overview') renderOverview();
+    });
+  });
+
+  renderForums();
+  renderExhibitors();
+}
+init();
+</script>
+</body>
+</html>
