@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WAIC 2026 观展指南</title>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JYS6HK6ELP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-JYS6HK6ELP');
+</script>
 <style>
   :root{
     --bg:#f4f6fb; --card:#ffffff; --ink:#1b2233; --muted:#6b7488;
@@ -23,8 +32,13 @@
     background:radial-gradient(circle at 85% -10%,rgba(255,255,255,.18),transparent 45%),
                radial-gradient(circle at 10% 120%,rgba(255,255,255,.10),transparent 40%)}
   .h-inner{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px}
+  .h-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
   .brand-tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:1px;
     background:rgba(255,255,255,.18);padding:5px 12px;border-radius:999px;backdrop-filter:blur(4px)}
+  .langbtn{flex:none;cursor:pointer;font-size:13px;font-weight:700;letter-spacing:.5px;color:#fff;
+    background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+    padding:6px 14px;border-radius:999px;backdrop-filter:blur(4px);transition:.15s}
+  .langbtn:hover{background:rgba(255,255,255,.30)}
   h1{font-size:34px;margin:14px 0 6px;font-weight:800;letter-spacing:.5px}
   .sub{font-size:15px;opacity:.92}
   .stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px}
@@ -106,30 +120,33 @@
 <body>
 <header>
   <div class="h-inner">
-    <span class="brand-tag">● WORLD AI CONFERENCE 2026</span>
-    <h1>WAIC 2026 观展指南</h1>
-    <div class="sub">世界人工智能大会 · 7月17日–20日 · 上海</div>
+    <div class="h-top">
+      <span class="brand-tag">● WORLD AI CONFERENCE 2026</span>
+      <button class="langbtn" id="langBtn">EN</button>
+    </div>
+    <h1 id="hTitle"></h1>
+    <div class="sub" id="hSub"></div>
     <div class="stats" id="statBar"></div>
   </div>
 </header>
 
 <div class="wrap">
   <div class="tabs">
-    <div class="tab active" data-tab="forum"><span class="ic">📅</span><div>论坛查询<br><span class="ct" id="ctForum">—</span></div></div>
-    <div class="tab" data-tab="exhib"><span class="ic">🏢</span><div>展商查询<br><span class="ct" id="ctExhib">—</span></div></div>
-    <div class="tab" data-tab="overview"><span class="ic">📊</span><div>数据概览<br><span class="ct">赛道 · 行业</span></div></div>
+    <div class="tab active" data-tab="forum"><span class="ic">📅</span><div><span class="tab-lab"></span><br><span class="ct" id="ctForum">—</span></div></div>
+    <div class="tab" data-tab="exhib"><span class="ic">🏢</span><div><span class="tab-lab"></span><br><span class="ct" id="ctExhib">—</span></div></div>
+    <div class="tab" data-tab="overview"><span class="ic">📊</span><div><span class="tab-lab"></span><br><span class="ct" id="ctOverview">—</span></div></div>
   </div>
 
   <!-- FORUM -->
   <section class="panel active" id="panel-forum">
     <div class="toolbar">
       <div class="search"><span class="si">🔍</span>
-        <input id="fSearch" placeholder="搜索论坛名称 / 地点 / 关键词…"></div>
+        <input id="fSearch"></div>
       <div class="filters">
-        <select id="fDate"><option value="">全部日期</option></select>
-        <select id="fVenue"><option value="">全部分馆</option></select>
-        <select id="fTrack"><option value="">全部赛道</option></select>
-        <label class="chk"><input type="checkbox" id="fFav"> ⭐ 仅看收藏</label>
+        <select id="fDate"></select>
+        <select id="fVenue"></select>
+        <select id="fTrack"></select>
+        <label class="chk"><input type="checkbox" id="fFav"> <span id="fFavLab"></span></label>
       </div>
     </div>
     <div class="count" id="fCount"></div>
@@ -141,11 +158,11 @@
   <section class="panel" id="panel-exhib">
     <div class="toolbar">
       <div class="search"><span class="si">🔍</span>
-        <input id="eSearch" placeholder="搜索公司 / 业务 / 赛道 / 投资方 / 融资…"></div>
+        <input id="eSearch"></div>
       <div class="filters">
-        <select id="eHall"><option value="">全部分馆</option></select>
-        <select id="eIndustry"><option value="">全部行业</option></select>
-        <label class="chk"><input type="checkbox" id="eFav"> ⭐ 仅看收藏</label>
+        <select id="eHall"></select>
+        <select id="eIndustry"></select>
+        <label class="chk"><input type="checkbox" id="eFav"> <span id="eFavLab"></span></label>
       </div>
     </div>
     <div class="count" id="eCount"></div>
@@ -156,21 +173,100 @@
   <!-- OVERVIEW -->
   <section class="panel" id="panel-overview">
     <div class="ov-grid">
-      <div class="ov-box"><h3>📅 论坛 · 赛道分布</h3><div id="ovTrack"></div></div>
-      <div class="ov-box"><h3>🏢 展商 · 行业分布</h3><div id="ovInd"></div></div>
-      <div class="ov-box"><h3>🗓️ 每日论坛场次</h3><div id="ovDate"></div></div>
-      <div class="ov-box"><h3>📍 分馆展商数量</h3><div id="ovHall"></div></div>
+      <div class="ov-box"><h3 id="ovTrackH"></h3><div id="ovTrack"></div></div>
+      <div class="ov-box"><h3 id="ovIndH"></h3><div id="ovInd"></div></div>
+      <div class="ov-box"><h3 id="ovDateH"></h3><div id="ovDate"></div></div>
+      <div class="ov-box"><h3 id="ovHallH"></h3><div id="ovHall"></div></div>
     </div>
   </section>
 
-  <footer>
-    数据来源：WAIC 2026 大会日程表 & 参展商信息扫描（公开整理，仅供参考）<br>
-    收藏内容保存在本机浏览器，不会上传。
-  </footer>
+  <footer id="footer"></footer>
 </div>
 
 <script>
 const DATA = __DATA__;
+
+/* ---------- i18n ---------- */
+const I18N = {
+  zh:{
+    title:'WAIC 2026 观展指南',
+    sub:'世界人工智能大会 · 7月17日–20日 · 上海',
+    statForum:'论坛总数', statExhib:'参展商', statTrack:'论坛赛道', statInd:'行业大类',
+    tabForum:'论坛查询', tabExhib:'展商查询', tabOverview:'数据概览',
+    ctForum:n=>`${n} 场`, ctExhib:n=>`${n} 家`, ctOverview:'赛道 · 行业',
+    favSuffix:(base,n)=>`${base} · 收藏 ${n}`,
+    fSearch:'搜索论坛名称 / 地点 / 关键词…',
+    eSearch:'搜索公司 / 业务 / 赛道 / 投资方 / 融资…',
+    allDate:'全部日期', allVenue:'全部分馆', allTrack:'全部赛道', allHall:'全部分馆', allIndustry:'全部行业',
+    onlyFav:'⭐ 仅看收藏',
+    fCount:n=>`共 ${n} 场论坛`, eCount:n=>`共 ${n} 家展商`,
+    more:n=>`加载更多 ↓（${n}）`,
+    bizK:'主营业务', expand:'展开全部 ▾', dash:'—',
+    ovTrack:'📅 论坛 · 赛道分布', ovInd:'🏢 展商 · 行业分布',
+    ovDate:'🗓️ 每日论坛场次', ovHall:'📍 分馆展商数量',
+    footer:'数据来源：WAIC 2026 大会日程表 & 参展商信息扫描（公开整理，仅供参考）<br>收藏内容保存在本机浏览器，不会上传。',
+    langBtn:'EN'
+  },
+  en:{
+    title:'WAIC 2026 Visitor Guide',
+    sub:'World AI Conference · Jul 17–20 · Shanghai',
+    statForum:'Forums', statExhib:'Exhibitors', statTrack:'Tracks', statInd:'Industries',
+    tabForum:'Forums', tabExhib:'Exhibitors', tabOverview:'Overview',
+    ctForum:n=>`${n} forums`, ctExhib:n=>`${n} exhibitors`, ctOverview:'Tracks · Industries',
+    favSuffix:(base,n)=>`${base} · ${n} starred`,
+    fSearch:'Search forum name / venue / keyword…',
+    eSearch:'Search company / business / track / investor / funding…',
+    allDate:'All dates', allVenue:'All venues', allTrack:'All tracks', allHall:'All venues', allIndustry:'All industries',
+    onlyFav:'⭐ Starred only',
+    fCount:n=>`${n} forums`, eCount:n=>`${n} exhibitors`,
+    more:n=>`Load more ↓ (${n})`,
+    bizK:'Business', expand:'Show all ▾', dash:'—',
+    ovTrack:'📅 Forums · by Track', ovInd:'🏢 Exhibitors · by Industry',
+    ovDate:'🗓️ Forums per Day', ovHall:'📍 Exhibitors per Venue',
+    footer:'Source: WAIC 2026 official agenda & exhibitor scan (public info, for reference only)<br>Favorites are stored in your local browser and never uploaded.',
+    langBtn:'中'
+  }
+};
+
+/* enum translations (Chinese key -> English) */
+const TR = {
+  // tracks
+  '综合论坛':'General Forum',
+  '大模型与AI基础':'Large Models & AI Foundations',
+  '产业与工业智能化':'Industry & Industrial Intelligence',
+  '算力与AI芯片':'Computing Power & AI Chips',
+  '教育与人才发展':'Education & Talent',
+  '治理标准与政策':'Governance, Standards & Policy',
+  '前沿科技与探索':'Frontier Tech & Exploration',
+  '机器人与具身智能':'Robotics & Embodied Intelligence',
+  '金融与科技投资':'Finance & Tech Investment',
+  '内容创意与AIGC':'Content, Creativity & AIGC',
+  '能源与可持续发展':'Energy & Sustainability',
+  '医疗与生命科学':'Healthcare & Life Sciences',
+  '女性与多元发展':'Women & Diversity',
+  // industries
+  '机器人与智能硬件':'Robotics & Smart Hardware',
+  '算力·芯片·基础设施':'Computing · Chips · Infrastructure',
+  '大模型与生成式AI':'Large Models & Generative AI',
+  '行业AI应用':'Industry AI Applications',
+  'AI技术与算法':'AI Tech & Algorithms',
+  '企业服务与营销':'Enterprise Services & Marketing',
+  '机构与平台':'Institutions & Platforms',
+  '智能网联汽车':'Connected & Autonomous Vehicles',
+  // venues / halls
+  '世博中心':'Expo Center',
+  '世博展览馆':'Expo Exhibition Hall',
+  '西岸国际会展中心':'West Bund Intl Expo Center',
+  '世博桐森酒店':'Expo Tonsun Hotel',
+  '世博滨江酒店':'Expo Riverside Hotel',
+  '张江科学会堂':'Zhangjiang Science Hall',
+  '其他场馆':'Other Venues',
+  '其他':'Other'
+};
+
+let LANG = (function(){ try{return localStorage.getItem('waic_lang')||'zh';}catch(e){return 'zh';} })();
+function t(k){ const v=I18N[LANG][k]; return v!==undefined?v:I18N.zh[k]; }
+function tr(v){ if(v==null||v==='') return v; return LANG==='en' ? (TR[v]||v) : v; }
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
@@ -178,10 +274,14 @@ const el = (t,c,h) => { const e=document.createElement(t); if(c)e.className=c; i
 const esc = s => (s==null?"":String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PALETTE = ['#4f46e5','#06b6d4','#ec4899','#f59e0b','#10b981','#8b5cf6','#ef4444','#3b82f6','#14b8a6','#f97316','#a855f7','#0ea5e9'];
 function colorFor(name){ let h=0; for(const c of name) h=(h*31+c.charCodeAt(0))>>>0; return PALETTE[h%PALETTE.length]; }
-function fillSelect(sel, arr){ arr.forEach(v=>{ const o=el('option'); o.value=v; o.textContent=v; sel.appendChild(o); }); }
+const TIME_RE = /\d{1,2}:\d{2}\s*[-–~]\s*\d{1,2}:\d{2}/;
+function timeRange(s){ if(!s) return ''; const m=String(s).match(TIME_RE); return m?m[0]:''; }
 
-const DATE_LABEL = {'07-17':'7月17日','07-18':'7月18日','07-19':'7月19日','07-20':'7月20日'};
-function dateLabel(d){ return DATE_LABEL[d]||d; }
+const DATE_LABEL = {
+  zh:{'07-17':'7月17日','07-18':'7月18日','07-19':'7月19日','07-20':'7月20日'},
+  en:{'07-17':'Jul 17','07-18':'Jul 18','07-19':'Jul 19','07-20':'Jul 20'}
+};
+function dateLabel(d){ return (DATE_LABEL[LANG]&&DATE_LABEL[LANG][d])||d; }
 
 /* ---------- favorites (localStorage) ---------- */
 const FK_F='waic_fav_forum', FK_E='waic_fav_exhib';
@@ -190,22 +290,61 @@ function setFav(k,a){ localStorage.setItem(k, JSON.stringify(a)); }
 function isFav(k,id){ return getFav(k).includes(id); }
 function toggleFav(k,id){ let a=getFav(k); if(a.includes(id)) a=a.filter(x=>x!==id); else a.push(id); setFav(k,a); updateFavCount(); }
 
+/* ---------- static text ---------- */
+function renderStatic(){
+  document.documentElement.lang = LANG==='en'?'en':'zh-CN';
+  $('#hTitle').textContent = t('title');
+  $('#hSub').textContent = t('sub');
+  $('#langBtn').textContent = t('langBtn');
+  const tabs=document.querySelectorAll('.tab');
+  tabs.forEach(tb=>{
+    const lab=tb.querySelector('.tab-lab');
+    if(tb.dataset.tab==='forum') lab.textContent=t('tabForum');
+    if(tb.dataset.tab==='exhib') lab.textContent=t('tabExhib');
+    if(tb.dataset.tab==='overview') lab.textContent=t('tabOverview');
+  });
+  $('#ctOverview').textContent = t('ctOverview');
+  $('#fSearch').placeholder = t('fSearch');
+  $('#eSearch').placeholder = t('eSearch');
+  $('#fFavLab').textContent = t('onlyFav');
+  $('#eFavLab').textContent = t('onlyFav');
+  $('#ovTrackH').textContent = t('ovTrack');
+  $('#ovIndH').textContent = t('ovInd');
+  $('#ovDateH').textContent = t('ovDate');
+  $('#ovHallH').textContent = t('ovHall');
+  $('#footer').innerHTML = t('footer');
+}
+
 /* ---------- header stats ---------- */
 function renderStats(){
   const s=DATA.stats;
-  const items=[['论坛总数',s.forumTotal],['参展商',s.exhibitorTotal],
-    ['论坛赛道',Object.keys(s.byTrack).length],['行业大类',Object.keys(s.byIndustry).length]];
-  $('#statBar').innerHTML = items.map(([t,v])=>`<div class="stat"><b>${v}</b><span>${t}</span></div>`).join('');
-  $('#ctForum').textContent = s.forumTotal+' 场';
-  $('#ctExhib').textContent = s.exhibitorTotal+' 家';
+  const items=[[t('statForum'),s.forumTotal],[t('statExhib'),s.exhibitorTotal],
+    [t('statTrack'),Object.keys(s.byTrack).length],[t('statInd'),Object.keys(s.byIndustry).length]];
+  $('#statBar').innerHTML = items.map(([tt,v])=>`<div class="stat"><b>${v}</b><span>${tt}</span></div>`).join('');
   updateFavCount();
 }
 function updateFavCount(){
   const nf=getFav(FK_F).length, ne=getFav(FK_E).length;
-  document.querySelectorAll('[data-tab]').forEach(t=>{
-    if(t.dataset.tab==='forum') t.querySelector('.ct').textContent = `${DATA.stats.forumTotal} 场 · 收藏 ${nf}`;
-    if(t.dataset.tab==='exhib') t.querySelector('.ct').textContent = `${DATA.stats.exhibitorTotal} 家 · 收藏 ${ne}`;
-  });
+  $('#ctForum').textContent = t('favSuffix')(t('ctForum')(DATA.stats.forumTotal), nf);
+  $('#ctExhib').textContent = t('favSuffix')(t('ctExhib')(DATA.stats.exhibitorTotal), ne);
+}
+
+/* ---------- selects ---------- */
+function buildSelect(sel, allText, keys){
+  const cur=sel.value;
+  sel.innerHTML='';
+  const o0=el('option'); o0.value=''; o0.textContent=allText; sel.appendChild(o0);
+  keys.forEach(v=>{ const o=el('option'); o.value=v; o.textContent=tr(v); sel.appendChild(o); });
+  sel.value=cur;
+}
+function buildAllSelects(){
+  buildSelect($('#fDate'), t('allDate'), Object.keys(DATA.stats.byDate).sort());
+  // date select needs translated labels but value = code
+  const fd=$('#fDate'); Array.from(fd.options).forEach((o,i)=>{ if(o.value) o.textContent=dateLabel(o.value); });
+  buildSelect($('#fVenue'), t('allVenue'), Object.keys(DATA.stats.byForumVenue));
+  buildSelect($('#fTrack'), t('allTrack'), Object.keys(DATA.stats.byTrack));
+  buildSelect($('#eHall'), t('allHall'), Object.keys(DATA.stats.byExhibitorHall));
+  buildSelect($('#eIndustry'), t('allIndustry'), Object.keys(DATA.stats.byIndustry));
 }
 
 /* ---------- forums ---------- */
@@ -213,12 +352,12 @@ let fFiltered=[], fShown=0;
 const F_PAGE=60;
 function renderForums(){
   const q=$('#fSearch').value.trim().toLowerCase();
-  const dv=$('#fDate').value, v=$('#fVenue').value, tr=$('#fTrack').value;
+  const dv=$('#fDate').value, v=$('#fVenue').value, tr_=$('#fTrack').value;
   const onlyFav=$('#fFav').checked;
   fFiltered = DATA.forums.filter(f=>{
     if(dv && f.date!==dv) return false;
     if(v && f.venue!==v) return false;
-    if(tr && f.track!==tr) return false;
+    if(tr_ && f.track!==tr_) return false;
     if(onlyFav && !isFav(FK_F, f.seq)) return false;
     if(q){
       const hay=(f.name+' '+f.nameEn+' '+f.place+' '+f.placeEn+' '+f.track+' '+f.venue).toLowerCase();
@@ -228,34 +367,38 @@ function renderForums(){
   });
   fShown=0;
   $('#fList').innerHTML='';
-  $('#fCount').textContent = `共 ${fFiltered.length} 场论坛`;
-  drawFMore('fMore','fList',fFiltered,fShown,renderForumCard);
+  $('#fCount').textContent = t('fCount')(fFiltered.length);
+  drawFMore();
 }
-function drawFMore(btnId,listId,arr,shown,cardFn){
-  const btn=$('#'+btnId); const list=$('#'+listId);
-  const slice=arr.slice(shown, shown+F_PAGE);
-  slice.forEach(it=>list.appendChild(cardFn(it)));
-  fShown = shown + slice.length;
-  btn.style.display = fShown<arr.length ? 'inline-block':'none';
-  btn.textContent = `加载更多 ↓（${arr.length-fShown}）`;
+function drawFMore(){
+  const btn=$('#fMore'); const list=$('#fList');
+  const slice=fFiltered.slice(fShown, fShown+F_PAGE);
+  slice.forEach(it=>list.appendChild(renderForumCard(it)));
+  fShown = fShown + slice.length;
+  btn.style.display = fShown<fFiltered.length ? 'inline-block':'none';
+  btn.textContent = t('more')(fFiltered.length-fShown);
 }
 function renderForumCard(f){
   const c=el('div','card');
   const fav=isFav(FK_F,f.seq);
+  const primary = (LANG==='en' && f.nameEn) ? f.nameEn : f.name;
+  const secondary = (LANG==='en') ? (f.nameEn?f.name:'') : (f.nameEn||'');
+  const tm = (LANG==='en' ? timeRange(f.timeEn)||timeRange(f.time) : timeRange(f.time));
+  const place = (LANG==='en' && f.placeEn) ? f.placeEn : f.place;
   c.innerHTML=`
     <div class="top">
       <div>
-        <div class="title">${esc(f.name)}</div>
-        ${f.nameEn?`<div class="titleEn">${esc(f.nameEn)}</div>`:''}
+        <div class="title">${esc(primary)}</div>
+        ${secondary?`<div class="titleEn">${esc(secondary)}</div>`:''}
       </div>
-      <div class="star ${fav?'on':''}" data-id="${f.seq}" title="收藏到我的日程">${fav?'★':'☆'}</div>
+      <div class="star ${fav?'on':''}" data-id="${f.seq}">${fav?'★':'☆'}</div>
     </div>
     <div class="meta">
-      <span class="badge"><span class="dot" style="background:${colorFor(f.track)}"></span>${esc(f.track)}</span>
+      <span class="badge"><span class="dot" style="background:${colorFor(f.track)}"></span>${esc(tr(f.track))}</span>
       <span class="badge">🗓️ ${dateLabel(f.date)}</span>
-      <span class="badge">⏰ ${esc(f.time.replace(f.dateRaw,'').replace(/^[\s·]+/,''))}</span>
-      <span class="badge">📍 ${esc(f.venue)}</span>
-      <span class="badge">🏛️ ${esc(f.place)}</span>
+      ${tm?`<span class="badge">⏰ ${esc(tm)}</span>`:''}
+      <span class="badge">📍 ${esc(tr(f.venue))}</span>
+      ${place?`<span class="badge">🏛️ ${esc(place)}</span>`:''}
     </div>`;
   c.querySelector('.star').onclick=function(){ toggleFav(FK_F,f.seq); this.classList.toggle('on'); this.textContent=this.classList.contains('on')?'★':'☆'; };
   return c;
@@ -279,7 +422,7 @@ function renderExhibitors(){
     return true;
   });
   eShown=0;
-  $('#eCount').textContent = `共 ${eFiltered.length} 家展商`;
+  $('#eCount').textContent = t('eCount')(eFiltered.length);
   $('#eList').innerHTML='';
   drawEMore();
 }
@@ -289,30 +432,33 @@ function drawEMore(){
   slice.forEach(it=>list.appendChild(renderExhibCard(it)));
   eShown = eShown + slice.length;
   btn.style.display = eShown<eFiltered.length ? 'inline-block':'none';
-  btn.textContent = `加载更多 ↓（${eFiltered.length-eShown}）`;
+  btn.textContent = t('more')(eFiltered.length-eShown);
 }
 function renderExhibCard(x){
   const c=el('div','card');
   const fav=isFav(FK_E,x.seq);
+  const primary = (LANG==='en' && x.companyEn) ? x.companyEn : x.company;
+  const secondary = (LANG==='en') ? (x.companyEn?x.company:'') : (x.companyEn||'');
   const biz = x.business || '';
   const bizShort = biz.length>70 ? biz.slice(0,70)+'…' : biz;
+  const dash=t('dash');
   c.innerHTML=`
     <div class="top">
       <div>
-        <div class="title">${esc(x.company)} ${x.companyEn?`<span class="titleEn">${esc(x.companyEn)}</span>`:''}</div>
+        <div class="title">${esc(primary)} ${secondary?`<span class="titleEn">${esc(secondary)}</span>`:''}</div>
       </div>
-      <div class="star ${fav?'on':''}" data-id="${x.seq}" title="收藏展商">${fav?'★':'☆'}</div>
+      <div class="star ${fav?'on':''}" data-id="${x.seq}">${fav?'★':'☆'}</div>
     </div>
     <div class="meta">
-      <span class="badge"><span class="dot" style="background:${colorFor(x.industry)}"></span>${esc(x.industry)}</span>
-      <span class="badge">🏷️ ${esc(x.subfield||'—')}</span>
-      <span class="badge">📍 ${esc(x.hall)}</span>
-      <span class="badge">🔖 ${esc(x.booth||'—')}</span>
+      <span class="badge"><span class="dot" style="background:${colorFor(x.industry)}"></span>${esc(tr(x.industry))}</span>
+      <span class="badge">🏷️ ${esc(x.subfield||dash)}</span>
+      <span class="badge">📍 ${esc(tr(x.hall))}</span>
+      <span class="badge">🔖 ${esc(x.booth||dash)}</span>
       ${x.regloc?`<span class="badge">📌 ${esc(x.regloc)}</span>`:''}
     </div>
     <div class="ext">
-      <div class="row"><span class="k">主营业务</span><span class="v">${esc(bizShort)}</span></div>
-      ${biz.length>70?`<span class="more" data-full="${esc(biz)}">展开全部 ▾</span>`:''}
+      <div class="row"><span class="k">${esc(t('bizK'))}</span><span class="v">${esc(bizShort)}</span></div>
+      ${biz.length>70?`<span class="more" data-full="${esc(biz)}">${esc(t('expand'))}</span>`:''}
     </div>`;
   c.querySelector('.star').onclick=function(){ toggleFav(FK_E,x.seq); this.classList.toggle('on'); this.textContent=this.classList.contains('on')?'★':'☆'; };
   const m=c.querySelector('.more');
@@ -321,34 +467,42 @@ function renderExhibCard(x){
 }
 
 /* ---------- overview ---------- */
-function barChart(boxId, obj, labelKey){
+function barChart(boxId, obj, translateKey){
   const box=$('#'+boxId);
   const entries=Object.entries(obj);
   const max=Math.max(...entries.map(e=>e[1]),1);
   box.innerHTML = entries.map(([k,v])=>`
     <div class="bar">
-      <span class="lab">${esc(k)}</span>
+      <span class="lab">${esc(translateKey?tr(k):k)}</span>
       <span class="track" style="width:${Math.max(3,v/max*100)}%"></span>
       <span class="num">${v}</span>
     </div>`).join('');
 }
 function renderOverview(){
-  barChart('ovTrack', DATA.stats.byTrack);
-  barChart('ovInd', DATA.stats.byIndustry);
+  barChart('ovTrack', DATA.stats.byTrack, true);
+  barChart('ovInd', DATA.stats.byIndustry, true);
   const dates=Object.keys(DATA.stats.byDate).sort();
   const dd={}; dates.forEach(d=>dd[dateLabel(d)]=DATA.stats.byDate[d]);
-  barChart('ovDate', dd);
-  barChart('ovHall', DATA.stats.byExhibitorHall);
+  barChart('ovDate', dd, false);
+  barChart('ovHall', DATA.stats.byExhibitorHall, true);
+}
+
+/* ---------- language switch ---------- */
+function applyLang(){
+  try{ localStorage.setItem('waic_lang', LANG); }catch(e){}
+  renderStatic();
+  renderStats();
+  buildAllSelects();
+  renderForums();
+  renderExhibitors();
+  if($('#panel-overview').classList.contains('active')) renderOverview();
 }
 
 /* ---------- init ---------- */
 function init(){
+  renderStatic();
   renderStats();
-  fillSelect($('#fDate'), Object.keys(DATA.stats.byDate).sort());
-  fillSelect($('#fVenue'), Object.keys(DATA.stats.byForumVenue));
-  fillSelect($('#fTrack'), Object.keys(DATA.stats.byTrack));
-  fillSelect($('#eHall'), Object.keys(DATA.stats.byExhibitorHall));
-  fillSelect($('#eIndustry'), Object.keys(DATA.stats.byIndustry));
+  buildAllSelects();
 
   // events
   $('#fSearch').addEventListener('input', renderForums);
@@ -356,7 +510,7 @@ function init(){
   $('#fVenue').addEventListener('change', renderForums);
   $('#fTrack').addEventListener('change', renderForums);
   $('#fFav').addEventListener('change', renderForums);
-  $('#fMore').addEventListener('click', ()=>drawFMore('fMore','fList',fFiltered,fShown,renderForumCard));
+  $('#fMore').addEventListener('click', drawFMore);
 
   $('#eSearch').addEventListener('input', renderExhibitors);
   $('#eHall').addEventListener('change', renderExhibitors);
@@ -364,13 +518,15 @@ function init(){
   $('#eFav').addEventListener('change', renderExhibitors);
   $('#eMore').addEventListener('click', drawEMore);
 
-  document.querySelectorAll('.tab').forEach(t=>{
-    t.addEventListener('click', ()=>{
+  $('#langBtn').addEventListener('click', ()=>{ LANG = LANG==='en'?'zh':'en'; applyLang(); });
+
+  document.querySelectorAll('.tab').forEach(tb=>{
+    tb.addEventListener('click', ()=>{
       document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
       document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
-      t.classList.add('active');
-      $('#panel-'+t.dataset.tab).classList.add('active');
-      if(t.dataset.tab==='overview') renderOverview();
+      tb.classList.add('active');
+      $('#panel-'+tb.dataset.tab).classList.add('active');
+      if(tb.dataset.tab==='overview') renderOverview();
     });
   });
 
